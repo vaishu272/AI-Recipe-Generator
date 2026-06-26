@@ -89,6 +89,8 @@ if "recipe" not in st.session_state:
     st.session_state.recipe = None
 if "image_uploaded" not in st.session_state:
     st.session_state.image_uploaded = False
+if "last_uploaded_file_name" not in st.session_state:
+    st.session_state.last_uploaded_file_name = None
 
 # Load configuration from environment variables
 api_key = os.environ.get("GEMINI_API_KEY", "")
@@ -129,6 +131,12 @@ with col1:
     
     if uploaded_file is not None:
         st.session_state.image_uploaded = True
+        
+        # Reset the recipe if a new file is uploaded or changed
+        if st.session_state.last_uploaded_file_name != uploaded_file.name:
+            st.session_state.recipe = None
+            st.session_state.last_uploaded_file_name = uploaded_file.name
+            
         image = Image.open(uploaded_file)
         st.markdown("<div class='image-card'>", unsafe_allow_html=True)
         st.image(image, caption="Uploaded Food Item", use_container_width=True)
@@ -136,6 +144,7 @@ with col1:
     else:
         st.session_state.image_uploaded = False
         st.session_state.recipe = None
+        st.session_state.last_uploaded_file_name = None
         st.info("Please upload an image to begin.")
 
 with col2:
