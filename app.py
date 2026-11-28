@@ -94,8 +94,8 @@ if "last_uploaded_file_name" not in st.session_state:
 
 # Load configuration from environment variables
 api_key = os.environ.get("GEMINI_API_KEY", "")
-# Default model can be customized inside the .env file or default to gemini-2.5-flash
-selected_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+# Default model can be customized inside the .env file or default to gemini-3.8-flash
+selected_model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 # Sidebar - Info only (no configuration input)
 st.sidebar.markdown("## 🧑‍🍳 Smart AI Chef")
